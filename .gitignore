@@ -1,0 +1,5 @@
+# Vyro is closed source. Only public documentation is tracked.
+*
+!.gitignore
+!README.md
+!API.md
