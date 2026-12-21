@@ -6,16 +6,16 @@
 
 Vyro is a dark, map-first Android app for simulating a device's location. Pick a point on the map, search for a place, or choose one of your saved spots — then teleport there, follow road routing, travel in a straight line, fly between airports, roam inside a radius, or trigger any of it on a timer. A foreground service feeds the simulated fix to Android's location providers so apps on the device see the selected position, speed, heading and altitude.
 
-![Platform](https://img.shields.io/badge/Android-8.0%2B-3DDC97) ![Version](https://img.shields.io/badge/Vyro-1.4.0-27DCF4) ![Source](https://img.shields.io/badge/source-closed-6E7079)
+![Platform](https://img.shields.io/badge/Android-8.0%2B-3DDC97) ![Version](https://img.shields.io/badge/Vyro-1.5.0-27DCF4) ![Source](https://img.shields.io/badge/source-closed-6E7079)
 
 ## Download
 
-**[Latest release →](https://github.com/ImGwpv/Vyro/releases/latest)** — download `Vyro-1.4.0.apk`.
+**[Latest release →](https://github.com/ImGwpv/Vyro/releases/latest)** — download `Vyro-1.5.0.apk`.
 
 | | |
 |---|---|
 | Package | `dev.vyro.gps` |
-| Version | 1.4.0 (version code 10) |
+| Version | 1.5.0 (version code 11) |
 | Requirements | Android 8.0+ (API 26) |
 | Build | Release, R8-obfuscated and resource-shrunk |
 | Signing | APK Signature Scheme v2 + v3 |
@@ -23,7 +23,9 @@ Vyro is a dark, map-first Android app for simulating a device's location. Pick a
 
 The release APK is built from the same package as the preview builds, with a 4096-bit RSA release key. Keep the signing certificate fingerprint above when verifying downloads.
 
-> **Upgrading from 1.3.0:** Vyro 1.4.0 uses the new application ID `dev.vyro.gps` (changed from the 1.3.0 package ID). Android treats it as a new app, so uninstall the old build and install 1.4.0 fresh. In **Developer options → Select mock location app**, pick the new **Vyro** entry. Bookmarks are app-private and are not migrated automatically unless restored from a backup.
+> **Upgrading from 1.4.0:** same package `dev.vyro.gps` — install straight over the top; saved places, routes, timers and UI settings are kept.
+>
+> **Upgrading from 1.3.0:** Vyro 1.4.0+ uses the application ID `dev.vyro.gps` (changed from the 1.3.0 package ID). Android treats it as a new app, so uninstall the old build and install fresh. In **Developer options → Select mock location app**, pick the new **Vyro** entry. Bookmarks are app-private and are not migrated automatically unless restored from a backup.
 
 ## Highlights
 
@@ -37,16 +39,24 @@ The release APK is built from the same package as the preview builds, with a 409
 | **Route** | Build multi-stop paths and run them as either Drive or Direct. |
 | **Schedules** | Fire a Teleport sequence or Drive route at a chosen time, with per-stop minute offsets. |
 | **Saved** | Keep favourite places, routes and timers in one place. |
+| **Places tab** | Saved places, routes, recent searches and scheduled timers, one tap from the map. |
 | **Live controls** | Floating thumb joystick, pause/resume, hold position, stop and return, and reset to real GPS. |
-| **Maps** | Three visual themes: Night vector map, Satellite imagery, and Hybrid imagery with labels. |
+| **Maps** | Four looks: Standard (clean light streets), Night vector map, Satellite imagery, and Hybrid imagery with labels. |
+| **Markers** | Navigation arrow, Pin, Blue dot, Car, Walker, Arrow, Emoji pushpin, or your own PNG/JPG image. |
+| **Theme** | Automatic / Dark / Light, five accent colours (Mint, Ice, Violet, Ember, Gold), and the map style in one place. |
+| **Interface** | Glass floating search pill, glass tab bar, full-screen Settings and sub-pages, spring-driven touch feedback on every control. |
 
 ## A look at the interface
 
-Vyro uses a near-black glass interface with cyan signals, an orange route accent, a floating search pill, a right-side quick-action rail, and bottom-docked panels that leave the map visible while you work.
+Vyro uses a map-first glass interface with a floating search pill at the top, a quick-action rail on the right, and a floating glass tab bar for **Map / Places / Settings**. Map overlays stay dark for legibility on any tiles; Settings, Places and sub-pages follow the selected Dark or Light theme.
 
 - **Launch:** branded opening screen with the Vyro mark, settling into the live map.
-- **Map:** navigation puck for the simulated position, a destination pin, a dashed preview route and a solid active route.
-- **Settings:** visual map-style picker, joystick control, mode shortcuts and a one-tap reset to the phone's real location.
+- **Map:** style-aware puck for the simulated position, destination pin, dashed preview route, solid active route, and a roam ring while roaming.
+- **Place card:** tap the map or pick a search result to get travel modes (Teleport, Drive, Direct, Fly), speed chips, Route / Schedule shortcuts, bookmark toggle and the primary action.
+- **Places:** readiness banner, saved routes, recent places, scheduled timers and saved places with one-tap pick.
+- **Settings:** identity header with MOCK GPS status, General rows (Marker, Theme & map, Thumb joystick), travel-mode tiles (Roam, Fly, Route, Schedule), map-style preview, and a one-tap **Use real GPS** row.
+- **Sub-pages:** Marker and Theme & map open full-screen with a floating back chevron and centered title.
+- **Motion:** every button, row, chip, card and tab uses spring press feedback, a sliding selection thumb and light haptics — no Material ripple.
 
 ## Modes
 
@@ -102,8 +112,9 @@ No root is required. The app uses Android's official mock-location provider mech
 2. Open **Settings → About phone** and tap **Build number** seven times to enable Developer options if needed.
 3. Open **Developer options → Select mock location app → Vyro**.
 4. Launch Vyro and allow location access.
-5. Tap the map or search for a destination, then choose **Move here**, **Drive here**, **Go direct** or **Fly here**.
-6. Use **Reset to real GPS** in Settings or the session bar to stop simulating and hand location back to the device.
+5. Tap the map or search for a destination, pick a travel mode, then choose **Move here**, **Drive here**, **Go direct** or **Fly here**.
+6. Open **Places** for saved places, routes, recent locations and timers, or tweak **Marker**, **Theme & map** and **Thumb joystick** in **Settings**.
+7. Use **Use real GPS** in Settings or the location button on the rail to stop simulating and hand location back to the device.
 
 ## Compatibility notes
 
@@ -118,7 +129,7 @@ No root is required. The app uses Android's official mock-location provider mech
 
 ## Version
 
-**Vyro 1.4.0** (version code 10) · package `dev.vyro.gps`
+**Vyro 1.5.0** (version code 11) · package `dev.vyro.gps`
 
 ## Author
 

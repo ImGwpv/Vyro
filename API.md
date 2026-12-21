@@ -1,6 +1,6 @@
 # Vyro API Reference
 
-**Vyro 1.4.0** · package `dev.vyro.gps` · Android 8.0+ (API 26) · by Interne
+**Vyro 1.5.0** · package `dev.vyro.gps` · Android 8.0+ (API 26) · by Interne
 
 This document describes the public behaviour and integration surface of Vyro. Vyro is closed source; there is no public Android SDK, exported IPC interface, or source repository.
 
@@ -208,8 +208,8 @@ A schedule stores a start place, an ordered list of stops, a mode and a trigger 
 |---|---|
 | **Pause** | Freezes movement and reports zero speed while keeping the simulated position |
 | **Resume** | Continues the paused movement |
-| **Hold here** | Stops motion and holds the current point |
-| **Stop & return** | Ends the session and returns to the phone's real location |
+| **Hold here** | Stops motion and holds the current point (the stop control on the active card, or turning the joystick off while steering) |
+| **Use real GPS** | Ends the simulation and drops the pin on the phone's real location (Settings row or the rail's location button) |
 | **Reset to real GPS** | Disables and removes the test providers |
 
 Teardown order when a session stops:
@@ -226,7 +226,7 @@ The service is not `START_STICKY`: if Android kills the process, the simulation 
 
 ## 7. Saved data
 
-Vyro stores saved places, routes, schedules and the last target locally on the device in app-private storage. Nothing is synced to a Vyro account or server. Clearing app data or uninstalling the app removes it.
+Vyro stores saved places, routes, schedules, recent searches, the last target and UI preferences locally on the device in app-private storage (`shared_preferences`, file `drift.xml`). UI preferences cover theme mode (Automatic / Dark / Light), accent colour (Mint, Ice, Violet, Ember, Gold), map style (Standard, Night, Satellite, Hybrid), marker style and an optional custom marker image URI chosen through the system photo picker. Nothing is synced to a Vyro account or server. Clearing app data or uninstalling the app removes it.
 
 ---
 
@@ -236,6 +236,9 @@ Vyro has no first-party backend. The following third-party endpoints may be cont
 
 | Function | Endpoint | When |
 |---|---|---|
+| Standard style + vector tiles | `https://tiles.openfreemap.org/styles/positron`, `https://tiles.openfreemap.org/planet` | Standard map style (vector tiles, labels) |
+| Standard style sprites and glyphs | `https://tiles.openfreemap.org/sprites/ofm_f384/ofm`, `https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf` | Standard map style icons and text |
+| Shaded relief raster | `https://tiles.openfreemap.org/natural_earth/ne2sr/{z}/{x}/{y}.png` | Standard map style at low zoom |
 | Vector map tiles | `https://tiles.openfreemap.org/planet` | Night and Hybrid map styles |
 | Satellite imagery | `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}` | Satellite and Hybrid map styles |
 | Place search | `https://nominatim.openstreetmap.org/search` | When searching for a place |
@@ -245,7 +248,8 @@ Notes:
 
 - Place search sends the search text to Nominatim and is debounced.
 - Road routing sends endpoint coordinates to OSRM.
-- Map tiles are requested for the visible map area.
+- Map tiles, styles, sprites and glyphs are requested for the visible map area and the active map style only.
+- The app ships the Standard (Positron) and Night style JSON inside the APK; style documents are never fetched from a first-party server.
 - The airport table and GPS simulation maths work offline; only map tiles, place search and road geometry need the network.
 
 ---
